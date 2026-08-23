@@ -74,7 +74,7 @@ def generate_summary(commits_text):
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.2,
-        "max_tokens": 8192
+        "max_tokens": 4096
     }
     
     try:
