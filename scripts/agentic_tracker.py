@@ -74,7 +74,7 @@ def generate_summary(commits_text):
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.2,
-        "max_tokens": 2048
+        "max_tokens": 8192
     }
     
     try:
@@ -82,6 +82,8 @@ def generate_summary(commits_text):
         with urllib.request.urlopen(req) as response:
             response_data = json.loads(response.read().decode("utf-8"))
             content = response_data["choices"][0]["message"]["content"]
+            with open("/home/titorvc/Documents/Proyectos Desarrollo/perfil_github/last_response.log", "w") as logf:
+                logf.write(content)
             # Limpiar bloques <think> generados por Qwen (incluso si no tiene etiqueta de cierre)
             content_clean = re.sub(r"<think>.*?(?:</think>|$)", "", content, flags=re.DOTALL).strip()
             return content_clean
