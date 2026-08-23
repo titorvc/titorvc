@@ -61,6 +61,8 @@ I am a Data Engineer focused on building robust data pipelines and integrating A
 **📅 Última Sincronización:** 2026-08-23
 
 > ### Commits de Hoy:
+- fix: use llama-3.1-8b-instant (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
 - docs: update Agentic Log (2026-08-23) (en perfil_github)
 - docs: update Agentic Log (2026-08-23) (en perfil_github)
 - docs: update Agentic Log (2026-08-23) (en perfil_github)
@@ -68,6 +70,6 @@ I am a Data Engineer focused on building robust data pipelines and integrating A
 - feat: add Agentic Tracker script (en perfil_github)
 - docs: update Agentic Log (2026-08-23) (en perfil_github)
 
-*(Fallo en resumen IA: 400 - {"error":{"message":"The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.","type":"invalid_request_error","code":"model_decommissioned"}}
+*(Fallo en resumen IA: 404 - {"error":{"message":"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.","type":"invalid_request_error","code":"model_not_found"}}
 )*
 <!-- END_AGENTIC_ACTIVITY -->
