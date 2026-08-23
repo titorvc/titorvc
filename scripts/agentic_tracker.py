@@ -64,7 +64,7 @@ def generate_summary(commits_text):
         "User-Agent": "Mozilla/5.0"
     }
     data = {
-        "model": "llama-3.1-8b-instant",
+        "model": "qwen/qwen3.6-27b",
         "messages": [
             {"role": "system", "content": "You are a senior AI engineering summarizer."},
             {"role": "user", "content": prompt}
