@@ -73,7 +73,8 @@ def generate_summary(commits_text):
             {"role": "system", "content": "You are a strict, senior technical writer. No emojis allowed."},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.2
+        "temperature": 0.2,
+        "max_tokens": 2048
     }
     
     try:
@@ -81,8 +82,8 @@ def generate_summary(commits_text):
         with urllib.request.urlopen(req) as response:
             response_data = json.loads(response.read().decode("utf-8"))
             content = response_data["choices"][0]["message"]["content"]
-            # Limpiar bloques <think> generados por Qwen
-            content_clean = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+            # Limpiar bloques <think> generados por Qwen (incluso si no tiene etiqueta de cierre)
+            content_clean = re.sub(r"<think>.*?(?:</think>|$)", "", content, flags=re.DOTALL).strip()
             return content_clean
     except urllib.error.HTTPError as e:
         error_body = e.read().decode("utf-8")
