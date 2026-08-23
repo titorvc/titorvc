@@ -60,10 +60,11 @@ def generate_summary(commits_text):
     url = "https://api.groq.com/openai/v1/chat/completions"
     headers = {
         "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0"
     }
     data = {
-        "model": "llama3-8b-8192",
+        "model": "llama-3.1-8b-instant",
         "messages": [
             {"role": "system", "content": "You are a senior AI engineering summarizer."},
             {"role": "user", "content": prompt}
@@ -76,8 +77,11 @@ def generate_summary(commits_text):
         with urllib.request.urlopen(req) as response:
             response_data = json.loads(response.read().decode("utf-8"))
             return response_data["choices"][0]["message"]["content"].strip()
+    except urllib.error.HTTPError as e:
+        error_body = e.read().decode("utf-8")
+        return f"### Commits de Hoy:\n{commits_text}\n\n*(Fallo en resumen IA: {e.code} - {error_body})*"
     except Exception as e:
-        return f"### Commits de Hoy:\n{commits_text}"
+        return f"### Commits de Hoy:\n{commits_text}\n\n*(Fallo en resumen IA: {e})*"
 
 def update_readme(summary):
     readme_path = "/home/titorvc/Documents/Proyectos Desarrollo/perfil_github/README.md"
