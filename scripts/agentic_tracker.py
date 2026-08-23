@@ -47,11 +47,15 @@ def generate_summary(commits_text):
         return f"### Commits de Hoy:\n{commits_text}"
         
     prompt = f"""
-    Eres un ingeniero de IA senior. Toma esta lista de mensajes de 'git commit' recientes 
-    y escribe un resumen breve (1 párrafo) destacando los logros técnicos, la arquitectura 
-    desarrollada y la orquestación de agentes de IA involucrados. 
-    Usa un tono profesional, ingenieril y ligeramente futurista. 
-    Evita alucinaciones. Mantenlo directo y al grano.
+    Eres un ingeniero de IA senior documentando actividad técnica.
+    Toma esta lista de mensajes de 'git commit' recientes y escribe un reporte estricto y sobrio 
+    (1-2 párrafos) destacando la arquitectura desarrollada y la orquestación de agentes.
+    
+    REGLAS ESTRICTAS:
+    1. TONO: Completamente serio, técnico y sobrio.
+    2. PROHIBIDO: No uses absolutamente NINGÚN emoji.
+    3. ELEMENTO VISUAL: Debes incluir obligatoriamente un diagrama de Mermaid (usando ```mermaid ... ```) que explique visualmente el flujo de datos, la arquitectura o los módulos alterados basándote en los commits.
+    4. NO alucinaciones. Mantente fiel a los commits.
     
     Commits:
     {commits_text}
@@ -66,17 +70,20 @@ def generate_summary(commits_text):
     data = {
         "model": "qwen/qwen3.6-27b",
         "messages": [
-            {"role": "system", "content": "You are a senior AI engineering summarizer."},
+            {"role": "system", "content": "You are a strict, senior technical writer. No emojis allowed."},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.3
+        "temperature": 0.2
     }
     
     try:
         req = urllib.request.Request(url, headers=headers, data=json.dumps(data).encode("utf-8"))
         with urllib.request.urlopen(req) as response:
             response_data = json.loads(response.read().decode("utf-8"))
-            return response_data["choices"][0]["message"]["content"].strip()
+            content = response_data["choices"][0]["message"]["content"]
+            # Limpiar bloques <think> generados por Qwen
+            content_clean = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+            return content_clean
     except urllib.error.HTTPError as e:
         error_body = e.read().decode("utf-8")
         return f"### Commits de Hoy:\n{commits_text}\n\n*(Fallo en resumen IA: {e.code} - {error_body})*"
