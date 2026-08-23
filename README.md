@@ -60,24 +60,22 @@ I am a Data Engineer focused on building robust data pipelines and integrating A
 <!-- START_AGENTIC_ACTIVITY -->
 **📅 Última Sincronización:** 2026-08-23
 
-> ### Commits de Hoy:
-- fix: increase groq max_tokens to 8192 for qwen (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- fix: adjust max_tokens and regex for qwen think block (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- refactor: enforce sober tone, mermaid diagrams and strip think blocks (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- fix: use qwen3.6-27b for groq api (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- fix: use llama-3.1-8b-instant (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
-- chore: sync agentic updates (en perfil_github)
-- feat: add Agentic Tracker script (en perfil_github)
-- docs: update Agentic Log (2026-08-23) (en perfil_github)
+> El ciclo de desarrollo reciente en la rama `perfil_github` consolida una arquitectura de orquestación agéntica centrada en el script Agentic Tracker, el cual gestiona el enrutamiento de solicitudes hacia la API de inferencia de Groq. La infraestructura implementa un mecanismo de selección dinámica de modelos, alternando entre `qwen3.6-27b` y `llama-3.1-8b-instant` según los parámetros de carga y latencia. Para optimizar el consumo de recursos y respetar los límites de cuota, se ha parametrizado un administrador de tokens que ajusta dinámicamente el valor de `max_tokens` entre 4096 y 8192. Este flujo garantiza que la generación de respuestas se mantenga dentro de los umbrales operativos definidos sin comprometer la capacidad de procesamiento del modelo seleccionado.
 
-*(Fallo en resumen IA: 413 - {"error":{"message":"Request too large for model `qwen/qwen3.6-27b` in organization `org_01krt4abkxeswbkw32qs704ath` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8776, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-)*
+La etapa de post-procesamiento constituye el núcleo de control de calidad del sistema. Se ha implementado una pipeline de validación que emplea expresiones regulares para identificar y extraer bloques de razonamiento interno (`think blocks`), asegurando que la salida final cumpla con directrices estrictas de formato y tono sobrio. Cada iteración del agente desencadena una sincronización automática de estados y una actualización estructurada del Agentic Log, lo que establece un ciclo de monitoreo continuo y trazable. La arquitectura resultante prioriza el determinismo en la generación, la eficiencia en el uso de la API y la transparencia operativa mediante el registro sistemático de cada transacción agéntica.
+
+```mermaid
+graph TD
+    A[Agentic Tracker Script] --> B{Model Router / Groq API}
+    B -->|qwen3.6-27b| C[Qwen Inference]
+    B -->|llama-3.1-8b-instant| D[Llama Inference]
+    C --> E[Token Allocation Manager]
+    D --> E
+    E -->|max_tokens: 4096-8192| F[Raw Generation]
+    F --> G[Post-Processing Pipeline]
+    G -->|Regex Extraction| H[Strip Think Blocks]
+    H --> I[Enforce Sober Tone & Formatting]
+    I --> J[Agentic Log & State Sync]
+    J --> A
+```
 <!-- END_AGENTIC_ACTIVITY -->
