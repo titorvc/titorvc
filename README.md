@@ -60,5 +60,24 @@ I am a Data Engineer focused on building robust data pipelines and integrating A
 <!-- START_AGENTIC_ACTIVITY -->
 **📅 Última Sincronización:** 2026-08-23
 
-> 
+> ### Commits de Hoy:
+- fix: increase groq max_tokens to 8192 for qwen (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- fix: adjust max_tokens and regex for qwen think block (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- refactor: enforce sober tone, mermaid diagrams and strip think blocks (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- fix: use qwen3.6-27b for groq api (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- fix: use llama-3.1-8b-instant (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+- chore: sync agentic updates (en perfil_github)
+- feat: add Agentic Tracker script (en perfil_github)
+- docs: update Agentic Log (2026-08-23) (en perfil_github)
+
+*(Fallo en resumen IA: 413 - {"error":{"message":"Request too large for model `qwen/qwen3.6-27b` in organization `org_01krt4abkxeswbkw32qs704ath` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8776, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+)*
 <!-- END_AGENTIC_ACTIVITY -->
