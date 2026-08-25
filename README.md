@@ -30,8 +30,8 @@
 ## Activity and Contributions
 
 <div align="center">
-  <!-- 3D Contribution Grid -->
-  <img src="profile-3d-contrib/profile-gitblock.svg" alt="3D Contribution Graph" width="100%" />
+  <!-- 3D Animated Local Contribution Grid -->
+  <img src="antigravity_activity_3d.gif" alt="3D Antigravity Graph" width="90%" />
 </div>
 
 <br>
