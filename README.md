@@ -27,19 +27,12 @@
 
 ---
 
-## Activity and Contributions
+## What I Do
 
-<div align="center">
-  <!-- 3D Animated Local Contribution Grid -->
-  <img src="antigravity_activity_3d.gif" alt="3D Antigravity Graph" width="90%" />
-</div>
-
-<br>
-
-<div align="center">
-  <!-- Top Languages -->
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=titorvc&layout=compact&bg_color=FFFFFF&title_color=000000&text_color=000000&icon_color=6A0DAD&border_color=6A0DAD&hide_border=false" alt="Top Languages" width="60%" />
-</div>
+- Build and maintain **ETL pipelines** with Airflow, PostgreSQL, and Docker to automate data ingestion and processing.
+- Design **multi-agent AI systems** using LangGraph and Groq for real-world consulting and recruitment workflows.
+- Automate **operational reporting** — from agenda generation to PDF dispatch — end to end with Python.
+- Work daily with an **AI pair-programming assistant** (Antigravity) to ship code, fix bugs, and prototype faster.
 
 ---
 
