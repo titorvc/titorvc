@@ -37,8 +37,8 @@
 ## Project Insights
 
 <div align="center">
-  <img src="viz_job_hunter.png" alt="Job Hunter AI" width="32%" />
-  <img src="viz_consulting.png" alt="Agentic AI Consulting" width="32%" />
-  <img src="viz_schedules.png" alt="Schedule Automation" width="32%" />
+  <img src="viz_job_hunter.gif" alt="Job Hunter AI" width="32%" />
+  <img src="viz_consulting.gif" alt="Agentic AI Consulting" width="32%" />
+  <img src="viz_schedules.gif" alt="Schedule Automation" width="32%" />
 </div>
 
