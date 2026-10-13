@@ -27,10 +27,13 @@
 
 ---
 
-## What I Do
+### What I Do
 
-- **Design and operate end-to-end data pipelines** — from automated ingestion and AI-driven scoring to notification delivery, using Airflow, PostgreSQL, Docker, and Groq.
-- **Build multi-agent AI systems and workflow automations** — architecting LangGraph orchestrators for consulting workflows and Python scripts that generate, manage, and dispatch operational reports autonomously.
+- **Data pipelines, end to end:** Airflow ETLs that scrape, clean and store data in PostgreSQL, score it with LLMs (Groq, local Llama 3.2) and deliver results by email or dashboard, containerized with Docker and deployed to Google Cloud.
+- **Multi-agent systems:** LangGraph orchestrators with typed state, FastAPI services and PostgreSQL persistence. My consulting command center takes a client from intake to diagnosis to proposal automatically.
+- **LLM agents in production:** a Gemini-powered WhatsApp assistant that books real appointments against Google Calendar under shift constraints, so the model never commits a slot that doesn't exist.
+- **Reliable automation:** Linux daemons, n8n workflows and self-healing scripts, including secret-scanning auto-sync for my own repos. Every bug gets logged with its root cause.
+- **AI for education:** I've trained teachers to use ChatGPT for special-education planning and built tools like an AI autostereogram generator for science classes.
 
 ---
 
