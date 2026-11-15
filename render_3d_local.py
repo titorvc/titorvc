@@ -63,12 +63,16 @@ def main():
     # =========================================================================
     # GRAPH 1: AI Cognitive Filter Analysis
     # =========================================================================
-    csv_path = "/home/titorvc/Documents/job_hunter_ai/dags/data_lake/reporte_diario.csv"
+    csv_path = "/home/titorvc/Documents/Proyectos Desarrollo/job_hunter_ai/dags/data_lake/reporte_diario.csv"
     if not os.path.exists(csv_path):
         print(f"Missing AI dataset file: {csv_path}. Using dummy data.")
         df_ai = pd.DataFrame({'score': np.random.randint(50, 100, 20), 'descripcion_full': ['dummy context text'] * 20, 'razon': ['dummy reason'] * 20})
     else:
         df_ai = pd.read_csv(csv_path)
+    # ERR fix: pipeline schema renamed 'descripcion_full' -> 'descripcion'
+    if 'descripcion_full' not in df_ai.columns:
+        df_ai['descripcion_full'] = df_ai.get('descripcion', pd.Series([''] * len(df_ai)))
+    df_ai = df_ai.dropna(subset=['score'])
     df_ai['desc_len'] = df_ai['descripcion_full'].fillna('').str.len()
     df_ai['reason_len'] = df_ai['razon'].fillna('').str.len()
 

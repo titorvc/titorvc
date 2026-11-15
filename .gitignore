@@ -1,0 +1,12 @@
+# Python & Logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+last_response.log
+.env
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/

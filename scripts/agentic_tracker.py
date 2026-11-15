@@ -68,7 +68,7 @@ def generate_summary(commits_text):
         "User-Agent": "Mozilla/5.0"
     }
     data = {
-        "model": "qwen/qwen3.6-27b",
+        "model": "llama-3.3-70b-versatile",
         "messages": [
             {"role": "system", "content": "You are a strict, senior technical writer. No emojis allowed."},
             {"role": "user", "content": prompt}
